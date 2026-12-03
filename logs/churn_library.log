@@ -1,0 +1,6 @@
+2026-12-03 22:33:06,271 - root - INFO - Testing import_data: SUCCESS - CSV file loaded
+2026-12-03 22:33:06,271 - root - INFO - Testing import_data shape assertion: SUCCESS - shape=(10127, 22)
+2026-12-03 22:33:06,669 - root - INFO - Testing perform_eda: SUCCESS - all EDA plots created
+2026-12-03 22:33:06,682 - root - INFO - Testing encoder_helper: SUCCESS - encoded 5 categorical columns
+2026-12-03 22:33:06,696 - root - INFO - Testing perform_feature_engineering: SUCCESS - train=7088, test=3039
+2026-12-03 22:33:11,776 - root - INFO - Testing train_models: SUCCESS - models and result images saved
