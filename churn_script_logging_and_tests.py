@@ -13,13 +13,7 @@ import os
 import churn_library as cls
 import constants
 
-os.makedirs(constants.LOGS_DIR, exist_ok=True)
-logging.basicConfig(
-    filename=constants.LOG_FILE,
-    level=logging.INFO,
-    filemode="w",
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-)
+cls.configure_logging()
 
 
 def test_import(import_data):

@@ -28,7 +28,7 @@ This project refactors an exploratory credit-card customer churn notebook into a
 ### Main Files
 
 - `constants.py` — Centralizes file paths, column lists, plot filenames, train/test split settings, and model hyperparameters.
-- `churn_library.py` — Production ML pipeline containing `import_data`, `perform_eda`, `encoder_helper`, `perform_feature_engineering`, `classification_report_image`, `feature_importance_plot`, and `train_models`.
+- `churn_library.py` — Production ML pipeline containing `import_data`, `perform_eda`, `encoder_helper`, `perform_feature_engineering`, `classification_report_image`, `feature_importance_plot`, and `train_models`, with stage-by-stage `INFO`/`ERROR` logging to `logs/churn_library.log`.
 - `churn_script_logging_and_tests.py` — Unit tests for all five core pipeline functions with `INFO` and `ERROR` logging written to `logs/churn_library.log`.
 - `churn_notebook.ipynb` — Original exploratory data science notebook refactored into `churn_library.py`.
 - `requirements.txt` — Pinned Python dependencies for reproducible installation.
@@ -70,7 +70,7 @@ Core libraries: `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`, `job
 python churn_library.py
 ```
 
-Loads `data/bank_data.csv`, generates all EDA plots in `images/eda/`, mean-encodes categorical columns, splits the data (`70%` train / `30%` test), trains both models, exports `models/rfc_model.pkl` and `models/logistic_model.pkl`, and saves ROC, classification report, and feature importance images to `images/results/`.
+Loads `data/bank_data.csv`, generates all EDA plots in `images/eda/`, mean-encodes categorical columns, splits the data (`70%` train / `30%` test), trains both models, exports `models/rfc_model.pkl` and `models/logistic_model.pkl`, saves ROC, classification report, and feature importance images to `images/results/`, and writes pipeline execution logs to `logs/churn_library.log`.
 
 ### 2. Run Tests and Logging
 
@@ -106,7 +106,7 @@ pylint constants.py churn_library.py churn_script_logging_and_tests.py
   - `images/results/logistic_results.png` (Logistic Regression train/test classification report)
   - `images/results/feature_importance.png` (Random Forest feature importance plot)
 - **Logs (`logs/`):**
-  - `logs/churn_library.log` (`INFO` / `ERROR` test execution log)
+  - `logs/churn_library.log` (`INFO` / `ERROR` pipeline and test execution log)
 
 ---
 
